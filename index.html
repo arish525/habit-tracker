@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Streak Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Habit Streak Tracker</h1>
+            <p class="subtitle">Build consistency, one day at a time</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Active Habits</h3>
+                <div class="stat-value" id="active-habits-count">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Best Streak</h3>
+                <div class="stat-value" id="best-streak">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Current Streak</h3>
+                <div class="stat-value" id="current-streak">0</div>
+            </div>
+        </div>
+
+        <section class="habits-section">
+            <h2 class="section-title">Your Habits</h2>
+            <div class="habits-list" id="habits-list">
+                <div class="empty-state" id="empty-habits">
+                    No habits yet!<br>Click "Add Habit" to get started
+                </div>
+            </div>
+            <button class="btn-add" id="add-habit-btn">+ Add Habit</button>
+        </section>
+
+        <section class="progress-section">
+            <div class="progress-header">
+                <h2 class="section-title">Progress</h2>
+                <span>Last 12 weeks</span>
+            </div>
+            <div class="calendar-container" id="calendar-container"></div>
+            <div class="intensity-scale">
+                <span>Less</span>
+                <div class="scale-bars">
+                    <div class="scale-bar low"></div>
+                    <div class="scale-bar medium"></div>
+                    <div class="scale-bar high"></div>
+                    <div class="scale-bar max"></div>
+                </div>
+                <span>More</span>
+            </div>
+        </section>
+
+        <section class="badges-section">
+            <h2 class="section-title">Achievement Badges</h2>
+            <div class="badges-container" id="badges-container"></div>
+        </section>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal" id="add-habit-modal">
+        <div class="modal-content">
+            <h2>Add New Habit</h2>
+            <form id="add-habit-form">
+                <div class="form-group">
+                    <label for="habit-name">Habit Name</label>
+                    <input type="text" id="habit-name" placeholder="e.g., Exercise, Read, Meditate" required>
+                </div>
+                <div class="form-group">
+                    <label for="habit-description">Description (Optional)</label>
+                    <textarea id="habit-description" placeholder="Describe your habit..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" id="cancel-habit-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
